@@ -1,0 +1,61 @@
+ion-content {
+  --background: #111421;
+}
+
+.detail-wrapper {
+  width: min(100%, 560px);
+  margin: 76px auto 24px;
+  padding: 0 8px;
+}
+
+ion-card {
+  --background: #292e4f;
+  --color: #ffffff;
+  border: 1px solid #767caa;
+  border-radius: 20px;
+  margin: 12px 0;
+  box-shadow: none;
+}
+
+ion-card-header { padding: 20px 22px 8px; }
+ion-card-content { padding: 10px 18px 20px; }
+ion-card-title { color: #fff; font-size: 24px; font-weight: 700; }
+ion-card ion-text { color: #fff; }
+
+.pokemon-sprite {
+  height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.pokemon-sprite img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.types-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  ion-img { height: 30px; width: 84px; object-fit: contain; }
+}
+
+ion-fab { margin: 12px; }
+ion-fab-button.btn-close {
+  --background: #ffeb00;
+  --color: #fff;
+  --box-shadow: none;
+  width: 64px;
+  height: 64px;
+}
+ion-fab-button.btn-close ion-icon { font-size: 30px; }
+.loading-container { min-height: 70vh; display: flex; justify-content: center; align-items: center; }
+.error-container { padding: 110px 24px 0; text-align: center; color: #fff; }
+.stats-grid ion-row { margin-bottom: 8px; }
+.stats-grid ion-progress-bar { height: 8px; border-radius: 4px; }
+
+@media (max-width: 600px) {
+  .detail-wrapper { margin-top: 84px; padding: 0 14px; }
+  .pokemon-sprite { height: 160px; }
+}

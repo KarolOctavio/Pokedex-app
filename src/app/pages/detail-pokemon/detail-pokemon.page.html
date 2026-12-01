@@ -1,0 +1,126 @@
+<ion-content [fullscreen]="true">
+
+  <!-- Botón flotante para regresar -->
+  <ion-fab vertical="top" horizontal="end" slot="fixed">
+    <ion-fab-button class="btn-close" routerLink="/list-pokemon">
+      <ion-icon name="close"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Spinner de carga -->
+  @if (loading()) {
+  <div class="loading-container">
+    <ion-spinner name="bubbles"></ion-spinner>
+  </div>
+  }
+
+  @if (error()) {
+  <div class="error-container">{{ error() }}</div>
+  }
+
+  <!-- Contenido del Pokémon -->
+  @if (pokemon(); as p) {
+  <div class="detail-wrapper">
+    <!-- TARJETA 1: Información básica -->
+    <ion-card class="pokemon-info-card">
+      <ion-card-header>
+        <ion-card-title class="ion-text-capitalize">{{ p.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="pokemon-sprite">
+          <img [src]="p.sprite" [alt]="p.name" />
+        </div>
+        <ion-grid>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="4"><ion-text color="medium"><strong>TIPO:</strong></ion-text></ion-col>
+            <ion-col size="8" class="types-container">
+              <img [src]="'/assets/img/' + p.type1 + '.gif'" [alt]="p.type1">
+              @if (p.type2) {
+              <img [src]="'/assets/img/' + p.type2 + '.gif'" [alt]="p.type2">
+              }
+            </ion-col>
+          </ion-row>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="3"><ion-text color="medium"><strong>PESO:</strong></ion-text></ion-col>
+            <ion-col size="3"><strong>{{ p.weight }} kg</strong></ion-col>
+            <ion-col size="3"><ion-text color="medium"><strong>ALTURA:</strong></ion-text></ion-col>
+            <ion-col size="3"><strong>{{ p.height }} m</strong></ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- TARJETA 2: Habilidades -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Habilidades</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="5"><ion-text color="medium"><strong>PRINCIPALES:</strong></ion-text></ion-col>
+            <ion-col size="7" class="ion-text-end">
+              @for (ability of p.abilities; track $index) {
+              <div class="ion-text-capitalize"><strong>{{ ability }}</strong></div>
+              }
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="5"><ion-text color="medium"><strong>OCULTAS:</strong></ion-text></ion-col>
+            <ion-col size="7" class="ion-text-end">
+              <div class="ion-text-capitalize"><strong>{{ p.hidenAbility || 'Ninguna' }}</strong></div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- TARJETA 3: Estadísticas Base -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Estadisticas Base</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid class="stats-grid">
+          <ion-row class="ion-align-items-center">
+            <ion-col size="4"><ion-text color="medium"><strong>PS</strong></ion-text></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong>{{ p | getStat:'hp' }}</strong></ion-col>
+            <ion-col size="6"><ion-progress-bar color="danger"
+                [value]="(p | getStat:'hp') / 150"></ion-progress-bar></ion-col>
+          </ion-row>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="4"><ion-text color="medium"><strong>ATAQUE</strong></ion-text></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong>{{ p | getStat:'attack' }}</strong></ion-col>
+            <ion-col size="6"><ion-progress-bar color="danger"
+                [value]="(p | getStat:'attack') / 150"></ion-progress-bar></ion-col>
+          </ion-row>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="4"><ion-text color="medium"><strong>DEFENSA</strong></ion-text></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong>{{ p | getStat:'defense' }}</strong></ion-col>
+            <ion-col size="6"><ion-progress-bar color="danger"
+                [value]="(p | getStat:'defense') / 150"></ion-progress-bar></ion-col>
+          </ion-row>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="4"><ion-text color="medium"><strong>AT. ESP.</strong></ion-text></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong>{{ p | getStat:'special-attack' }}</strong></ion-col>
+            <ion-col size="6"><ion-progress-bar color="warning"
+                [value]="(p | getStat:'special-attack') / 150"></ion-progress-bar></ion-col>
+          </ion-row>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="4"><ion-text color="medium"><strong>DEF. ESP.</strong></ion-text></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong>{{ p | getStat:'special-defense' }}</strong></ion-col>
+            <ion-col size="6"><ion-progress-bar color="warning"
+                [value]="(p | getStat:'special-defense') / 150"></ion-progress-bar></ion-col>
+          </ion-row>
+          <ion-row class="ion-align-items-center">
+            <ion-col size="4"><ion-text color="medium"><strong>VELOCIDAD</strong></ion-text></ion-col>
+            <ion-col size="2" class="ion-text-center"><strong>{{ p | getStat:'speed' }}</strong></ion-col>
+            <ion-col size="6"><ion-progress-bar color="danger"
+                [value]="(p | getStat:'speed') / 150"></ion-progress-bar></ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+  </div>
+  }
+</ion-content>
